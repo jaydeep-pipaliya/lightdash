@@ -129,6 +129,11 @@ export enum FeatureFlags {
      * Enable user-configurable column limit for pivoted queries
      */
     ShowHideColumns = 'show-hide-columns',
+
+    /**
+     * Enable auto-cleanup of preview projects (expiration tracking, cron deletion, visibility filtering)
+     */
+    PreviewAutoCleanup = 'preview-auto-cleanup',
 }
 
 export type FeatureFlag = {
