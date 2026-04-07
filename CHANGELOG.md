@@ -1,3 +1,186 @@
+## [0.2729.1](https://github.com/lightdash/lightdash/compare/0.2729.0...0.2729.1) (2026-04-07)
+
+
+### Bug Fixes
+
+* add pivot documentation to table chart skill reference ([#21463](https://github.com/lightdash/lightdash/issues/21463)) ([8bfdff2](https://github.com/lightdash/lightdash/commit/8bfdff272beabd2cd737e199770010494674b60f))
+
+# [0.2729.0](https://github.com/lightdash/lightdash/compare/0.2728.3...0.2729.0) (2026-04-07)
+
+
+### Features
+
+* add PDF-only scheduled delivery format ([#21457](https://github.com/lightdash/lightdash/issues/21457)) ([82a182e](https://github.com/lightdash/lightdash/commit/82a182eca681f72e07cc7cb9204cd8f5f6f78505)), closes [#21444](https://github.com/lightdash/lightdash/issues/21444)
+
+## [0.2728.3](https://github.com/lightdash/lightdash/compare/0.2728.2...0.2728.3) (2026-04-06)
+
+
+### Bug Fixes
+
+* batch insert during preview project copy ([#21772](https://github.com/lightdash/lightdash/issues/21772)) ([1cf0b53](https://github.com/lightdash/lightdash/commit/1cf0b535d5ae09e6e098a1d9a5e662e42afbdff7))
+* use deterministic space lookup in seed scripts ([#21775](https://github.com/lightdash/lightdash/issues/21775)) ([e88da83](https://github.com/lightdash/lightdash/commit/e88da83844295385f5d154e60a9ef96bf9ab42e4))
+
+## [0.2728.2](https://github.com/lightdash/lightdash/compare/0.2728.1...0.2728.2) (2026-04-06)
+
+
+### Bug Fixes
+
+* persist parameter values with virtual views ([#21774](https://github.com/lightdash/lightdash/issues/21774)) ([2b30190](https://github.com/lightdash/lightdash/commit/2b30190f90d0f254e08d8718e3775c48942031c4))
+
+## [0.2728.1](https://github.com/lightdash/lightdash/compare/0.2728.0...0.2728.1) (2026-04-06)
+
+
+### Bug Fixes
+
+* validate timezone strings before SQL interpolation ([#21767](https://github.com/lightdash/lightdash/issues/21767)) ([f9af142](https://github.com/lightdash/lightdash/commit/f9af1422cb3ab9d3b316d2ee393581fcf40b50bc))
+
+# [0.2728.0](https://github.com/lightdash/lightdash/compare/0.2727.0...0.2728.0) (2026-04-06)
+
+
+### Bug Fixes
+
+* accept filters nested inside queryConfig in MCP run_metric_query tool ([#21765](https://github.com/lightdash/lightdash/issues/21765)) ([763c23b](https://github.com/lightdash/lightdash/commit/763c23b923f9492d32fe0160acb5bca21027b2e8))
+
+
+### Features
+
+* add SQL limit change listener to refresh chart data in visualization tab ([#21766](https://github.com/lightdash/lightdash/issues/21766)) ([8f4701e](https://github.com/lightdash/lightdash/commit/8f4701e18973e8a7c8c69f532e545fd3cf0517c1))
+
+# [0.2727.0](https://github.com/lightdash/lightdash/compare/0.2726.1...0.2727.0) (2026-04-06)
+
+
+### Bug Fixes
+
+* scope autocomplete filter overlap check to active tab tiles ([#21763](https://github.com/lightdash/lightdash/issues/21763)) ([63d1661](https://github.com/lightdash/lightdash/commit/63d1661e07fa43dad8a4f92dc6fdd7704dd19d83))
+
+
+### Features
+
+* **explorer:** Make Virtual Views and Pre-aggregates collapsible by default ([#21720](https://github.com/lightdash/lightdash/issues/21720)) ([f754154](https://github.com/lightdash/lightdash/commit/f754154311fca77545775f0747240429b33372ef))
+
+## [0.2726.1](https://github.com/lightdash/lightdash/compare/0.2726.0...0.2726.1) (2026-04-06)
+
+
+### Bug Fixes
+
+* exclude BigQuery from UTC offset in filter timestamp literals ([#21762](https://github.com/lightdash/lightdash/issues/21762)) ([6f56154](https://github.com/lightdash/lightdash/commit/6f56154e9119a72108036ac0836802665588ad91))
+
+# [0.2726.0](https://github.com/lightdash/lightdash/compare/0.2725.0...0.2726.0) (2026-04-06)
+
+
+### Bug Fixes
+
+* add embedToken to treemap chart config for embed support ([#21760](https://github.com/lightdash/lightdash/issues/21760)) ([0085fb5](https://github.com/lightdash/lightdash/commit/0085fb5a205466e308ea97d5885c7a0729538f9d))
+* sql format duckdb sql ([#21756](https://github.com/lightdash/lightdash/issues/21756)) ([2e01f5d](https://github.com/lightdash/lightdash/commit/2e01f5d69355928efc568b20d47542aca84101b2))
+
+
+### Features
+
+* add missing sql formattings and consolidate SQL formatting utility to common package ([#21757](https://github.com/lightdash/lightdash/issues/21757)) ([57b9f09](https://github.com/lightdash/lightdash/commit/57b9f097b47b2c7e490344b2d72a958e3607833a))
+
+# [0.2725.0](https://github.com/lightdash/lightdash/compare/0.2724.5...0.2725.0) (2026-04-06)
+
+
+### Features
+
+* add query execution metadata with queue time and performance breakdown ([#21712](https://github.com/lightdash/lightdash/issues/21712)) ([b375c03](https://github.com/lightdash/lightdash/commit/b375c03b81ea9a9d156643f5da2d11c62b1a8cf6))
+
+## [0.2724.5](https://github.com/lightdash/lightdash/compare/0.2724.4...0.2724.5) (2026-04-06)
+
+
+### Bug Fixes
+
+* upgrade cypress-split 1.24.28→1.24.29 (security) ([#21469](https://github.com/lightdash/lightdash/issues/21469)) ([92eeef2](https://github.com/lightdash/lightdash/commit/92eeef20500fc4260fdde415f1b4d0f4609d3b74))
+
+## [0.2724.4](https://github.com/lightdash/lightdash/compare/0.2724.3...0.2724.4) (2026-04-06)
+
+
+### Bug Fixes
+
+* make snapshot SQL formatter adapter mapping exhaustive ([#21754](https://github.com/lightdash/lightdash/issues/21754)) ([1c81936](https://github.com/lightdash/lightdash/commit/1c819364ec781fad59d994a59e92e21b28be45f9))
+* upgrade dompurify 3.2.5→3.3.2 (security) ([#21726](https://github.com/lightdash/lightdash/issues/21726)) ([b7b83de](https://github.com/lightdash/lightdash/commit/b7b83de8df851650db81c9a63f1d9396f3e643ce))
+
+## [0.2724.3](https://github.com/lightdash/lightdash/compare/0.2724.2...0.2724.3) (2026-04-03)
+
+
+### Bug Fixes
+
+* hide data timezone setting for BigQuery and Athena ([#21741](https://github.com/lightdash/lightdash/issues/21741)) ([6c88630](https://github.com/lightdash/lightdash/commit/6c886308fe28d350ce4a89a8b0f4f38e774e93e1))
+* include UTC offset in filter timestamp literals ([#21670](https://github.com/lightdash/lightdash/issues/21670)) ([36cd40c](https://github.com/lightdash/lightdash/commit/36cd40ca95f87427c03d34fb169e89fde9e997c8)), closes [#21638](https://github.com/lightdash/lightdash/issues/21638)
+* use absolute path prefix in --allowedTools for sandbox Claude CLI ([#21747](https://github.com/lightdash/lightdash/issues/21747)) ([fe4bd95](https://github.com/lightdash/lightdash/commit/fe4bd959ad3fbd4869182bb326ff6bff9ed589c9))
+* use session_timezone instead of timezone for ClickHouse ([#21742](https://github.com/lightdash/lightdash/issues/21742)) ([abcc4ac](https://github.com/lightdash/lightdash/commit/abcc4ac4c912f3916b7b1dd97f0b5f5bf2de6c27))
+
+## [0.2724.2](https://github.com/lightdash/lightdash/compare/0.2724.1...0.2724.2) (2026-04-03)
+
+
+### Bug Fixes
+
+* harden sandbox security ([#21739](https://github.com/lightdash/lightdash/issues/21739)) ([ecbf278](https://github.com/lightdash/lightdash/commit/ecbf278d4181be9982c319fc9c5cc4ebcdca12a5))
+
+## [0.2724.1](https://github.com/lightdash/lightdash/compare/0.2724.0...0.2724.1) (2026-04-03)
+
+
+### Bug Fixes
+
+* update tsconfig for reseed-encrypted-credentials script ([#21737](https://github.com/lightdash/lightdash/issues/21737)) ([326c835](https://github.com/lightdash/lightdash/commit/326c8359434beede778f3408390e8bddf07de147))
+
+# [0.2724.0](https://github.com/lightdash/lightdash/compare/0.2723.1...0.2724.0) (2026-04-03)
+
+
+### Features
+
+* add stable preview link for latest ready app version ([#21731](https://github.com/lightdash/lightdash/issues/21731)) ([c6d4f59](https://github.com/lightdash/lightdash/commit/c6d4f591c28befd1ee3d664dd0bc4fcc2624bb96))
+
+## [0.2723.1](https://github.com/lightdash/lightdash/compare/0.2723.0...0.2723.1) (2026-04-03)
+
+
+### Bug Fixes
+
+* prevent ECharts dispose/rebuild on dashboard tab switch ([#21724](https://github.com/lightdash/lightdash/issues/21724)) ([248314b](https://github.com/lightdash/lightdash/commit/248314be790aa2c70988ec7e1ad697b0ff37c4db))
+
+# [0.2723.0](https://github.com/lightdash/lightdash/compare/0.2722.0...0.2723.0) (2026-04-03)
+
+
+### Bug Fixes
+
+* separate bar chart conditional formatting color picker ([#21713](https://github.com/lightdash/lightdash/issues/21713)) ([66977a0](https://github.com/lightdash/lightdash/commit/66977a0f3aac9a6a49869ff3f835bfa40995b3c8))
+
+
+### Features
+
+* add color palette override support to embedded dashboards ([#21717](https://github.com/lightdash/lightdash/issues/21717)) ([57bcfe2](https://github.com/lightdash/lightdash/commit/57bcfe26f6c58e564e4bedc01acc5ea1795c39f1))
+* add copy UUID functionality to palette menu ([#21716](https://github.com/lightdash/lightdash/issues/21716)) ([a66effe](https://github.com/lightdash/lightdash/commit/a66effe6596ce0d667e5b29788d320d20f1c2383)), closes [#150](https://github.com/lightdash/lightdash/issues/150)
+* add organization color palette development seeds ([#21715](https://github.com/lightdash/lightdash/issues/21715)) ([b9df6ee](https://github.com/lightdash/lightdash/commit/b9df6ee1500705ff82b0dd3c98ccc0833a20041d))
+* add palette UUID demo to SDK test app ([#21718](https://github.com/lightdash/lightdash/issues/21718)) ([6be6952](https://github.com/lightdash/lightdash/commit/6be6952b01a9b4f40d13c5c25238d1917a7579d4)), closes [#150](https://github.com/lightdash/lightdash/issues/150)
+
+# [0.2722.0](https://github.com/lightdash/lightdash/compare/0.2721.2...0.2722.0) (2026-04-03)
+
+
+### Features
+
+* add MetricQueryBuilder snapshot tests with SQL formatting ([#21659](https://github.com/lightdash/lightdash/issues/21659)) ([a998e93](https://github.com/lightdash/lightdash/commit/a998e93f24326ef581dd64df9327a85a824f3438))
+
+## [0.2721.2](https://github.com/lightdash/lightdash/compare/0.2721.1...0.2721.2) (2026-04-03)
+
+
+### Bug Fixes
+
+* apply project timezone to all relative date filters ([#21637](https://github.com/lightdash/lightdash/issues/21637)) ([2ec01c2](https://github.com/lightdash/lightdash/commit/2ec01c2a1645dba78eae0743cf88c94bcb9ee9ac))
+
+## [0.2721.1](https://github.com/lightdash/lightdash/compare/0.2721.0...0.2721.1) (2026-04-03)
+
+
+### Bug Fixes
+
+* preserve custom dateZoom URL param until charts finish loading ([#21721](https://github.com/lightdash/lightdash/issues/21721)) ([069b256](https://github.com/lightdash/lightdash/commit/069b256a3c530e30bbbd12debae64d63599d95dc))
+
+# [0.2721.0](https://github.com/lightdash/lightdash/compare/0.2720.5...0.2721.0) (2026-04-03)
+
+
+### Features
+
+* cascade tile rendering on dashboard tab switch ([#21708](https://github.com/lightdash/lightdash/issues/21708)) ([97f3c70](https://github.com/lightdash/lightdash/commit/97f3c70fb18c8fef771217cdf04e46f96fc613f2))
+
 ## [0.2720.5](https://github.com/lightdash/lightdash/compare/0.2720.4...0.2720.5) (2026-04-03)
 
 

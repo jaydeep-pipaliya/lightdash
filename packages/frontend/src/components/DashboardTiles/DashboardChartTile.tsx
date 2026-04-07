@@ -50,7 +50,6 @@ import { useClipboard, useElementSize } from '@mantine/hooks';
 import {
     IconAlertCircle,
     IconAlertTriangle,
-    IconClock,
     IconCopy,
     IconFilter,
     IconFolders,
@@ -72,6 +71,7 @@ import React, {
 import { useParams } from 'react-router';
 import { v4 as uuid4 } from 'uuid';
 import { type EChartsReact } from '../EChartsReactWrapper';
+import { getDashboardChartColorPalette } from './getDashboardChartColorPalette';
 
 type ClientSideError = {
     error: {
@@ -148,6 +148,7 @@ import EditChartMenuItem from './EditChartMenuItem';
 import ExportDataModal from './ExportDataModal';
 import ExportImageModal from './ExportImageModal';
 import TileBase from './TileBase';
+import TileExecutionInfo from './TileExecutionInfo';
 import { UnderlyingDataMenuItem } from './UnderlyingDataMenuItem';
 
 interface ExportGoogleSheetProps {
@@ -252,6 +253,8 @@ const ValidDashboardChartTile: FC<{
     resultsData: InfiniteQueryResults;
     isTitleHidden?: boolean;
     project: string;
+    colorPaletteOverride?: string[];
+    darkColorPaletteOverride?: string[] | null;
     onSeriesContextMenu?: (
         e: EchartsSeriesClickEvent,
         series: EChartsSeries[],
@@ -263,6 +266,8 @@ const ValidDashboardChartTile: FC<{
         isTitleHidden = false,
         dashboardChartReadyQuery,
         resultsData,
+        colorPaletteOverride,
+        darkColorPaletteOverride,
         onSeriesContextMenu,
         setEchartsRef,
     }) => {
@@ -348,12 +353,18 @@ const ValidDashboardChartTile: FC<{
         );
 
         const colorPalette = useMemo(() => {
-            if (colorScheme === 'dark' && org?.chartDarkColors) {
-                return org.chartDarkColors;
-            }
-            return org?.chartColors ?? chart.colorPalette;
+            return getDashboardChartColorPalette({
+                colorScheme,
+                chartColorPalette: chart.colorPalette,
+                selectedPaletteColors: colorPaletteOverride,
+                selectedPaletteDarkColors: darkColorPaletteOverride,
+                orgColorPalette: org?.chartColors,
+                orgDarkColorPalette: org?.chartDarkColors,
+            });
         }, [
             colorScheme,
+            colorPaletteOverride,
+            darkColorPaletteOverride,
             org?.chartColors,
             org?.chartDarkColors,
             chart.colorPalette,
@@ -409,6 +420,8 @@ const ValidDashboardChartTileMinimal: FC<{
     title: string;
     chart: SavedChart;
     dashboardChartReadyQuery: DashboardChartReadyQuery;
+    colorPaletteOverride?: string[];
+    darkColorPaletteOverride?: string[] | null;
     onSeriesContextMenu?: (
         e: EchartsSeriesClickEvent,
         series: EChartsSeries[],
@@ -420,6 +433,8 @@ const ValidDashboardChartTileMinimal: FC<{
     chart,
     dashboardChartReadyQuery,
     resultsData,
+    colorPaletteOverride,
+    darkColorPaletteOverride,
     isTitleHidden = false,
     onSeriesContextMenu,
     setEchartsRef,
@@ -483,12 +498,18 @@ const ValidDashboardChartTileMinimal: FC<{
     );
 
     const colorPalette = useMemo(() => {
-        if (colorScheme === 'dark' && org?.chartDarkColors) {
-            return org.chartDarkColors;
-        }
-        return org?.chartColors ?? chart.colorPalette;
+        return getDashboardChartColorPalette({
+            colorScheme,
+            chartColorPalette: chart.colorPalette,
+            selectedPaletteColors: colorPaletteOverride,
+            selectedPaletteDarkColors: darkColorPaletteOverride,
+            orgColorPalette: org?.chartColors,
+            orgDarkColorPalette: org?.chartDarkColors,
+        });
     }, [
         colorScheme,
+        colorPaletteOverride,
+        darkColorPaletteOverride,
         org?.chartColors,
         org?.chartDarkColors,
         chart.colorPalette,
@@ -550,6 +571,8 @@ interface DashboardChartTileMainProps extends Pick<
     canExportPagePdf?: boolean;
     canDateZoom?: boolean;
     onExplore?: (options: { chart: SavedChart }) => void;
+    colorPaletteOverride?: string[];
+    darkColorPaletteOverride?: string[] | null;
 }
 
 const DashboardChartTileMain: FC<DashboardChartTileMainProps> = memo(
@@ -560,11 +583,6 @@ const DashboardChartTileMain: FC<DashboardChartTileMainProps> = memo(
         const ability = useAbilityContext();
         const { data: account } = useAccount();
         const { organizationUuid } = account?.organization || {};
-
-        const { data: showExecutionTimeFlag } = useServerFeatureFlag(
-            FeatureFlags.ShowExecutionTime,
-        );
-        const showExecutionTime = showExecutionTimeFlag?.enabled;
 
         const {
             tile: {
@@ -580,10 +598,16 @@ const DashboardChartTileMain: FC<DashboardChartTileMainProps> = memo(
             resultsData,
             isEditMode,
         } = props;
+        const {
+            colorPaletteOverride: _colorPaletteOverride,
+            darkColorPaletteOverride: _darkColorPaletteOverride,
+            ...tileBaseProps
+        } = props;
 
         const {
             executeQueryResponse: {
                 appliedDashboardFilters,
+                cacheMetadata,
                 metricQuery,
                 usedParametersValues,
             },
@@ -591,7 +615,8 @@ const DashboardChartTileMain: FC<DashboardChartTileMainProps> = memo(
             explore,
         } = dashboardChartReadyQuery;
 
-        const { totalResults, initialQueryExecutionMs } = resultsData;
+        const { totalResults, metadata } = resultsData;
+        const performance = metadata?.performance;
 
         const { dashboardUuid } = useParams<{ dashboardUuid: string }>();
         const projectUuid = useProjectUuid();
@@ -650,7 +675,7 @@ const DashboardChartTileMain: FC<DashboardChartTileMainProps> = memo(
                             dashboardChartReadyQuery.executeQueryResponse
                                 .queryUuid,
                         warehouseExecutionTimeMs:
-                            resultsData.initialQueryExecutionMs,
+                            performance?.initialQueryExecutionMs ?? undefined,
                         totalTimeMs: resultsData.totalClientFetchTimeMs,
                         totalResults: resultsData.totalResults || 0,
                         loadedRows: resultsData.rows.length,
@@ -664,6 +689,7 @@ const DashboardChartTileMain: FC<DashboardChartTileMainProps> = memo(
             dashboardUuid,
             dashboardChartReadyQuery,
             resultsData,
+            performance,
             track,
             account?.user,
             chart.organizationUuid,
@@ -1236,47 +1262,14 @@ const DashboardChartTileMain: FC<DashboardChartTileMainProps> = memo(
                                         </HoverCard.Target>
                                     </HoverCard>
                                 )}
-                            {showExecutionTime &&
-                                initialQueryExecutionMs !== undefined &&
-                                resultsData.totalClientFetchTimeMs !==
-                                    undefined && (
-                                    <HoverCard
-                                        withArrow
-                                        withinPortal
-                                        shadow="md"
-                                        position="bottom-end"
-                                        offset={4}
-                                        arrowOffset={10}
-                                    >
-                                        <HoverCard.Dropdown>
-                                            <Text
-                                                size="xs"
-                                                color="ldGray.6"
-                                                fw={600}
-                                            >
-                                                Warehouse execution time:{' '}
-                                                {initialQueryExecutionMs}
-                                                ms
-                                            </Text>
-                                            <Text
-                                                size="xs"
-                                                color="ldGray.6"
-                                                fw={600}
-                                            >
-                                                Total time:{' '}
-                                                {
-                                                    resultsData.totalClientFetchTimeMs
-                                                }
-                                                ms
-                                            </Text>
-                                        </HoverCard.Dropdown>
-                                        <HoverCard.Target>
-                                            <ActionIcon size="sm">
-                                                <MantineIcon icon={IconClock} />
-                                            </ActionIcon>
-                                        </HoverCard.Target>
-                                    </HoverCard>
-                                )}
+                            <TileExecutionInfo
+                                cacheMetadata={cacheMetadata}
+                                performance={performance}
+                                totalClientFetchTimeMs={
+                                    resultsData.totalClientFetchTimeMs
+                                }
+                                totalResults={totalResults}
+                            />
                         </>
                     }
                     titleLeftIcon={
@@ -1484,7 +1477,7 @@ const DashboardChartTileMain: FC<DashboardChartTileMainProps> = memo(
                         chart.chartConfig.type === ChartType.TABLE ||
                         chart.chartConfig.type === ChartType.MAP
                     }
-                    {...props}
+                    {...tileBaseProps}
                 >
                     <>
                         <Menu
@@ -1559,6 +1552,10 @@ const DashboardChartTileMain: FC<DashboardChartTileMainProps> = memo(
                             resultsData={resultsData}
                             project={chart.projectUuid}
                             isTitleHidden={hideTitle}
+                            colorPaletteOverride={props.colorPaletteOverride}
+                            darkColorPaletteOverride={
+                                props.darkColorPaletteOverride
+                            }
                             onSeriesContextMenu={onSeriesContextMenu}
                             setEchartsRef={setEchartRef}
                         />
@@ -1643,6 +1640,13 @@ const DashboardChartTileMinimal: FC<DashboardChartTileMainProps> = (props) => {
         canExportCsv,
         canExportImages,
         onExplore,
+        colorPaletteOverride,
+        darkColorPaletteOverride,
+    } = props;
+    const {
+        colorPaletteOverride: _colorPaletteOverride,
+        darkColorPaletteOverride: _darkColorPaletteOverride,
+        ...tileBaseProps
     } = props;
 
     const {
@@ -1822,7 +1826,7 @@ const DashboardChartTileMinimal: FC<DashboardChartTileMainProps> = (props) => {
                     chart.chartConfig.type === ChartType.TABLE ||
                     chart.chartConfig.type === ChartType.MAP
                 }
-                {...props}
+                {...tileBaseProps}
             >
                 <>
                     <Menu
@@ -1872,6 +1876,8 @@ const DashboardChartTileMinimal: FC<DashboardChartTileMainProps> = (props) => {
                         isTitleHidden={hideTitle}
                         chart={chart}
                         dashboardChartReadyQuery={dashboardChartReadyQuery}
+                        colorPaletteOverride={colorPaletteOverride}
+                        darkColorPaletteOverride={darkColorPaletteOverride}
                         onSeriesContextMenu={onSeriesContextMenu}
                         resultsData={resultsData}
                         title={title || chart.name}
@@ -1943,6 +1949,8 @@ export const GenericDashboardChartTile: FC<
     canExportCsv = false,
     canExportImages = false,
     onExplore,
+    colorPaletteOverride,
+    darkColorPaletteOverride,
     ...rest
 }) => {
     const { projectUuid } = useParams<{
@@ -2059,6 +2067,8 @@ export const GenericDashboardChartTile: FC<
                     canExportCsv={canExportCsv}
                     canExportImages={canExportImages}
                     onExplore={onExplore}
+                    colorPaletteOverride={colorPaletteOverride}
+                    darkColorPaletteOverride={darkColorPaletteOverride}
                 />
             ) : (
                 <DashboardChartTileMain
@@ -2068,6 +2078,8 @@ export const GenericDashboardChartTile: FC<
                     resultsData={resultsData}
                     dashboardChartReadyQuery={dashboardChartReadyQuery}
                     onExplore={onExplore}
+                    colorPaletteOverride={colorPaletteOverride}
+                    darkColorPaletteOverride={darkColorPaletteOverride}
                 />
             )}
             <UnderlyingDataModal />

@@ -2385,6 +2385,26 @@
                 ],
                 "type": "object"
             },
+            "Pick_OrganizationColorPalette.colors-or-darkColors_": {
+                "properties": {
+                    "colors": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "darkColors": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "nullable": true
+                    }
+                },
+                "required": ["colors", "darkColors"],
+                "type": "object",
+                "description": "From T, pick a set of properties whose keys are in the union K"
+            },
             "ApiEmbedDashboardResponse": {
                 "properties": {
                     "results": {
@@ -2394,11 +2414,40 @@
                             },
                             {
                                 "properties": {
+                                    "selectedPalette": {
+                                        "allOf": [
+                                            {
+                                                "$ref": "#/components/schemas/Pick_OrganizationColorPalette.colors-or-darkColors_"
+                                            }
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "canViewUnderlyingData": {
+                                        "type": "boolean"
+                                    },
+                                    "canExplore": {
+                                        "type": "boolean"
+                                    },
+                                    "canDateZoom": {
+                                        "type": "boolean"
+                                    },
+                                    "canExportPagePdf": {
+                                        "type": "boolean"
+                                    },
                                     "canExportImages": {
                                         "type": "boolean"
                                     },
                                     "canExportCsv": {
                                         "type": "boolean"
+                                    },
+                                    "parameterInteractivity": {
+                                        "properties": {
+                                            "enabled": {
+                                                "type": "boolean"
+                                            }
+                                        },
+                                        "required": ["enabled"],
+                                        "type": "object"
                                     },
                                     "dashboardFiltersInteractivity": {
                                         "properties": {
@@ -2438,6 +2487,14 @@
                     }
                 },
                 "required": ["results", "status"],
+                "type": "object"
+            },
+            "GetEmbedDashboardRequest": {
+                "properties": {
+                    "paletteUuid": {
+                        "type": "string"
+                    }
+                },
                 "type": "object"
             },
             "Record_string.number-Array_": {
@@ -6943,6 +7000,9 @@
                         },
                         "type": "array"
                     },
+                    "savedParameterValues": {
+                        "$ref": "#/components/schemas/ParametersValuesMap"
+                    },
                     "parameters": {
                         "$ref": "#/components/schemas/Record_string.LightdashProjectParameter_"
                     },
@@ -8108,6 +8168,9 @@
                         "type": "string",
                         "format": "date-time"
                     },
+                    "projectName": {
+                        "type": "string"
+                    },
                     "projectUuid": {
                         "type": "string"
                     },
@@ -8125,6 +8188,7 @@
                     "lastVersionStatus",
                     "lastVersionNumber",
                     "createdAt",
+                    "projectName",
                     "projectUuid",
                     "description",
                     "name",
@@ -9669,19 +9733,6 @@
                                                         "type": "string",
                                                         "enum": ["error"],
                                                         "nullable": false
-                                                    }
-                                                },
-                                                "required": ["status"],
-                                                "type": "object"
-                                            },
-                                            {
-                                                "properties": {
-                                                    "status": {
-                                                        "type": "string",
-                                                        "enum": [
-                                                            "error",
-                                                            "success"
-                                                        ]
                                                     }
                                                 },
                                                 "required": ["status"],
@@ -16298,7 +16349,7 @@
                 "enum": ["no changes", "create", "update", "delete"],
                 "type": "string"
             },
-            "Pick_Space.organizationUuid-or-projectUuid-or-uuid-or-name-or-inheritParentPermissions-or-pinnedListUuid-or-pinnedListOrder-or-slug-or-parentSpaceUuid-or-path_": {
+            "Pick_Space.organizationUuid-or-projectUuid-or-uuid-or-name-or-inheritParentPermissions-or-projectMemberAccessRole-or-pinnedListUuid-or-pinnedListOrder-or-slug-or-parentSpaceUuid-or-path_": {
                 "properties": {
                     "name": {
                         "type": "string"
@@ -16314,6 +16365,14 @@
                     },
                     "inheritParentPermissions": {
                         "type": "boolean"
+                    },
+                    "projectMemberAccessRole": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/SpaceMemberRole"
+                            }
+                        ],
+                        "nullable": true
                     },
                     "pinnedListUuid": {
                         "type": "string",
@@ -16341,6 +16400,7 @@
                     "organizationUuid",
                     "uuid",
                     "inheritParentPermissions",
+                    "projectMemberAccessRole",
                     "pinnedListUuid",
                     "pinnedListOrder",
                     "slug",
@@ -16353,7 +16413,7 @@
             "SpaceSummaryBase": {
                 "allOf": [
                     {
-                        "$ref": "#/components/schemas/Pick_Space.organizationUuid-or-projectUuid-or-uuid-or-name-or-inheritParentPermissions-or-pinnedListUuid-or-pinnedListOrder-or-slug-or-parentSpaceUuid-or-path_"
+                        "$ref": "#/components/schemas/Pick_Space.organizationUuid-or-projectUuid-or-uuid-or-name-or-inheritParentPermissions-or-projectMemberAccessRole-or-pinnedListUuid-or-pinnedListOrder-or-slug-or-parentSpaceUuid-or-path_"
                     },
                     {
                         "properties": {
@@ -16910,6 +16970,9 @@
             },
             "CreateVirtualViewPayload": {
                 "properties": {
+                    "parameterValues": {
+                        "$ref": "#/components/schemas/ParametersValuesMap"
+                    },
                     "columns": {
                         "items": {
                             "$ref": "#/components/schemas/VizColumn"
@@ -18146,6 +18209,14 @@
                     "path": {
                         "type": "string"
                     },
+                    "projectMemberAccessRole": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/SpaceMemberRole"
+                            }
+                        ],
+                        "nullable": true
+                    },
                     "inheritParentPermissions": {
                         "type": "boolean"
                     },
@@ -18213,6 +18284,7 @@
                 },
                 "required": [
                     "path",
+                    "projectMemberAccessRole",
                     "inheritParentPermissions",
                     "parentSpaceUuid",
                     "childSpaces",
@@ -18384,6 +18456,15 @@
             },
             "UpdateSpace": {
                 "properties": {
+                    "projectMemberAccessRole": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/SpaceMemberRole"
+                            }
+                        ],
+                        "nullable": true,
+                        "description": "When set, all project members get this role on the space"
+                    },
                     "inheritParentPermissions": {
                         "type": "boolean"
                     },
@@ -22465,6 +22546,9 @@
                     "parameters": {
                         "$ref": "#/components/schemas/Record_string.LightdashProjectParameter_"
                     },
+                    "savedParameterValues": {
+                        "$ref": "#/components/schemas/ParametersValuesMap"
+                    },
                     "preAggregates": {
                         "items": {
                             "$ref": "#/components/schemas/PreAggregateDef"
@@ -25341,6 +25425,9 @@
                             }
                         ]
                     },
+                    "savedParameterValues": {
+                        "$ref": "#/components/schemas/ParametersValuesMap"
+                    },
                     "preAggregates": {
                         "items": {
                             "$ref": "#/components/schemas/PreAggregateDef"
@@ -27279,6 +27366,39 @@
             "ResultRow": {
                 "$ref": "#/components/schemas/Record_string._value-ResultValue__"
             },
+            "QueryResultsPerformance": {
+                "properties": {
+                    "queueTimeMs": {
+                        "type": "number",
+                        "format": "double",
+                        "nullable": true
+                    },
+                    "resultsPageExecutionMs": {
+                        "type": "number",
+                        "format": "double"
+                    },
+                    "initialQueryExecutionMs": {
+                        "type": "number",
+                        "format": "double",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "queueTimeMs",
+                    "resultsPageExecutionMs",
+                    "initialQueryExecutionMs"
+                ],
+                "type": "object"
+            },
+            "QueryResultsMetadata": {
+                "properties": {
+                    "performance": {
+                        "$ref": "#/components/schemas/QueryResultsPerformance"
+                    }
+                },
+                "required": ["performance"],
+                "type": "object"
+            },
             "QueryHistoryStatus.READY": {
                 "enum": ["ready"],
                 "type": "string"
@@ -27380,13 +27500,8 @@
                             "status": {
                                 "$ref": "#/components/schemas/QueryHistoryStatus.READY"
                             },
-                            "resultsPageExecutionMs": {
-                                "type": "number",
-                                "format": "double"
-                            },
-                            "initialQueryExecutionMs": {
-                                "type": "number",
-                                "format": "double"
+                            "metadata": {
+                                "$ref": "#/components/schemas/QueryResultsMetadata"
                             },
                             "rows": {
                                 "items": {
@@ -27404,8 +27519,7 @@
                         "required": [
                             "pivotDetails",
                             "status",
-                            "resultsPageExecutionMs",
-                            "initialQueryExecutionMs",
+                            "metadata",
                             "rows",
                             "columns",
                             "queryUuid"
@@ -29610,7 +29724,7 @@
     },
     "info": {
         "title": "Lightdash API",
-        "version": "0.2710.0",
+        "version": "0.2726.1",
         "description": "Open API documentation for all public Lightdash API endpoints. # Authentication Before you get started, you might need to create a Personal Access Token to authenticate via the API. You can create a token by following this guide: https://docs.lightdash.com/references/personal_tokens\n",
         "license": {
             "name": "MIT"
